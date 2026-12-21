@@ -1147,28 +1147,38 @@ function CheckEmailAddressFieldCheckout() {
     }
 
 }
+function makeYbsArContact() {
+    var span = document.createElement("span");
+    span.appendChild(document.createTextNode("To pay by check or ACH, please contact our Accounts Receivable team at "));
+    var tel = document.createElement("a");
+    tel.href = "tel:8649723003";
+    tel.textContent = "(864) 972-3003";
+    tel.style.cssText = "color:#92400e;font-weight:700;text-decoration:underline;";
+    span.appendChild(tel);
+    span.appendChild(document.createTextNode(" or "));
+    var mail = document.createElement("a");
+    mail.href = "mailto:ar@goyoders.com";
+    mail.textContent = "ar@goyoders.com";
+    mail.style.cssText = "color:#92400e;font-weight:700;text-decoration:underline;";
+    span.appendChild(mail);
+    span.appendChild(document.createTextNode("."));
+    return span;
+}
+
 function showForteOutageModal() {
     if (document.getElementById("ybs-forte-modal")) {
         return;
     }
-
     var overlay = document.createElement("div");
     overlay.id = "ybs-forte-modal";
     overlay.setAttribute("role", "dialog");
     overlay.setAttribute("aria-modal", "true");
-    overlay.style.cssText =
-        "position:fixed;top:0;left:0;right:0;bottom:0;z-index:10000;" +
-        "background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;padding:16px;";
-
+    overlay.style.cssText = "position:fixed;top:0;left:0;right:0;bottom:0;z-index:10000;background:rgba(0,0,0,0.55);display:flex;align-items:center;justify-content:center;padding:16px;";
     var box = document.createElement("div");
-    box.style.cssText =
-        "background:#ffffff;color:#1f2937;max-width:480px;width:100%;border-radius:6px;" +
-        "box-shadow:0 12px 32px rgba(0,0,0,0.28);overflow:hidden;font-family:inherit;";
-
+    box.style.cssText = "background:#ffffff;color:#1f2937;max-width:480px;width:100%;border-radius:6px;box-shadow:0 12px 32px rgba(0,0,0,0.28);overflow:hidden;font-family:inherit;";
     var hdr = document.createElement("div");
     hdr.style.cssText = "background:#fef3c7;border-bottom:2px solid #d97706;padding:14px 20px;font-size:17px;font-weight:700;color:#92400e;";
     hdr.textContent = "Online Check Payments Unavailable";
-
     var body = document.createElement("div");
     body.style.cssText = "padding:18px 20px;font-size:15px;line-height:1.5;color:#374151;";
     var p1 = document.createElement("p");
@@ -1176,10 +1186,9 @@ function showForteOutageModal() {
     p1.textContent = "Online check (ACH) payments are temporarily unavailable due to a Forte service outage. Credit card payments are still working normally.";
     var p2 = document.createElement("p");
     p2.style.cssText = "margin:0;";
-    p2.textContent = "To pay by check or ACH, please contact our Accounts Receivable team.";
+    p2.appendChild(makeYbsArContact());
     body.appendChild(p1);
     body.appendChild(p2);
-
     var ftr = document.createElement("div");
     ftr.style.cssText = "padding:12px 20px;background:#f9fafb;border-top:1px solid #e5e7eb;text-align:right;";
     var btn = document.createElement("button");
@@ -1187,55 +1196,36 @@ function showForteOutageModal() {
     btn.textContent = "OK";
     btn.style.cssText = "background:#991b1b;color:#ffffff;border:none;border-radius:4px;padding:8px 20px;font-size:14px;font-weight:600;cursor:pointer;";
     ftr.appendChild(btn);
-
     box.appendChild(hdr);
     box.appendChild(body);
     box.appendChild(ftr);
     overlay.appendChild(box);
     document.body.appendChild(overlay);
-
     function closeModal() {
         var el = document.getElementById("ybs-forte-modal");
-        if (el && el.parentNode) {
-            el.parentNode.removeChild(el);
-        }
+        if (el && el.parentNode) { el.parentNode.removeChild(el); }
     }
-
     btn.addEventListener("click", closeModal);
-    overlay.addEventListener("click", function (e) {
-        if (e.target === overlay) {
-            closeModal();
-        }
-    });
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) { closeModal(); } });
 }
 
 function showForteOutageBanner() {
     if (document.getElementById("ybs-forte-banner")) {
         return;
     }
-
     var banner = document.createElement("div");
     banner.id = "ybs-forte-banner";
     banner.setAttribute("role", "alert");
-    banner.style.cssText =
-        "position:relative;z-index:9999;width:100%;box-sizing:border-box;" +
-        "background-color:#fef3c7;color:#451a03;border-bottom:2px solid #d97706;" +
-        "padding:12px 20px;text-align:center;font-family:inherit;font-size:15px;line-height:1.45;";
-
+    banner.style.cssText = "position:relative;z-index:9999;width:100%;box-sizing:border-box;background-color:#fef3c7;color:#451a03;border-bottom:2px solid #d97706;padding:12px 20px;text-align:center;font-family:inherit;font-size:15px;line-height:1.45;";
     var strong = document.createElement("strong");
     strong.style.cssText = "color:#92400e;";
     strong.textContent = "Payment Notice: ";
     banner.appendChild(strong);
-    banner.appendChild(document.createTextNode(
-        "Online check (ACH) payments are temporarily unavailable due to a Forte service outage. " +
-        "Credit card payments are still working normally. " +
-        "To pay by check or ACH, please contact our Accounts Receivable team."
-    ));
-
+    banner.appendChild(document.createTextNode("Online check (ACH) payments are temporarily unavailable due to a Forte service outage. Credit card payments are still working normally. "));
+    banner.appendChild(makeYbsArContact());
     if (document.body) {
         document.body.insertBefore(banner, document.body.firstChild);
     }
-
     if (window.location.href.indexOf("AccountPayment_r.aspx") !== -1) {
         var checkRadios = document.querySelectorAll("input[type=radio]");
         for (var i = 0; i < checkRadios.length; i++) {
@@ -1244,11 +1234,7 @@ function showForteOutageBanner() {
             var labelEl = radio.id ? document.querySelector("label[for=" + radio.id + "]") : null;
             var labelLower = labelEl ? (labelEl.textContent || "").toLowerCase() : "";
             if (idLower.indexOf("check") !== -1 || labelLower.indexOf("check") !== -1) {
-                radio.addEventListener("change", function () {
-                    if (this.checked) {
-                        showForteOutageModal();
-                    }
-                });
+                radio.addEventListener("change", function () { if (this.checked) { showForteOutageModal(); } });
             }
         }
     }
