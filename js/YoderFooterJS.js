@@ -238,4 +238,3 @@ if (currentURL.indexOf('AccountPayment_r.aspx') > 0 && document.getElementById("
 
     }
 }
-showForteOutageBanner();
